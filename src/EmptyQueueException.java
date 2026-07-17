@@ -1,11 +1,12 @@
 /**
- * An exception thrown when attempting to remove or peek from an empty SpeciesQueue.
+ * An exception thrown when attempting to perform an operation
+ * (like remove or peek) on an empty SpeciesQueue.
  * This class inherits from SpeciesQueueException.
  */
 public class EmptyQueueException extends SpeciesQueueException {
 
     /**
-     * Default constructor for EmptyQueueException.
+     * Constructs a new EmptyQueueException with no detail message.
      */
     public EmptyQueueException() {
         super();

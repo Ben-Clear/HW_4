@@ -1,9 +1,17 @@
+/**
+ * Represents the ark that manages the entry of animals.
+ * The ark utilizes a SpeciesQueue to organize animals based on their dominance.
+ */
 public class Ark {
     private SpeciesQueue<Animal> queue;
 
- public Ark() {
+    /**
+     * Constructs a new Ark with an empty queue.
+     */
+    public Ark() {
         this.queue = new SpeciesQueue<>();
     }
+
     /**
      * Adds a new animal to the ark's entry queue.
      *
@@ -34,14 +42,14 @@ public class Ark {
     }
 
     /**
-     * Displays the current state of the queue.
+     * Displays the current state of the queue to the standard output.
      * The names of the animals are printed in order, separated by commas.
      */
     public void showQueue() {
         final String SEPARATOR = ", ";
         String result = "";
         boolean isFirst = true;
-
+        // Iterate through the queue using the iterator provided by SpeciesQueue
         for (Animal animal : this.queue) {
             if (!isFirst) {
                 result += SEPARATOR;

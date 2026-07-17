@@ -3,6 +3,12 @@ import java.lang.reflect.Method;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+/**
+ * A generic queue that manages elements based on their dominance level.
+ * Elements with the same dominance are grouped together.
+ *
+ * @param <T> The type of elements in this queue, must be Comparable and Cloneable.
+ */
 public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterable<T>, Cloneable {
 
     private static final int INITIAL_CAPACITY = 10;
@@ -35,11 +41,7 @@ public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterab
         }
 
         int insertIndex = findInsertIndex(element);
-
-        // Shift elements to the right to make room for the new element
-        for (int i = this.size; i > insertIndex; i--) {
-            this.elements[i] = this.elements[i - 1];
-        }
+        shiftRight(insertIndex);
 
         this.elements[insertIndex] = element;
         this.size++;
@@ -57,12 +59,7 @@ public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterab
             throw new EmptyQueueException("Cannot remove from an empty queue.");
         }
         T head = (T) this.elements[0];
-
-        // Shift elements to the left
-        for (int i = 0; i < this.size - 1; i++) {
-            this.elements[i] = this.elements[i + 1];
-        }
-        this.elements[this.size - 1] = null; // Clear the last reference
+        shiftLeft();
         this.size--;
 
         return head;
@@ -125,12 +122,17 @@ public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterab
         }
     }
 
+    /**
+     * Returns an iterator over the elements in this queue.
+     *
+     * @return an iterator instance
+     */
     @Override
     public Iterator<T> iterator() {
         return new QueueIterator();
     }
 
-    // --- Helper Methods ---
+
 
     /**
      * Doubles the size of the internal array when it is full.
@@ -155,14 +157,15 @@ public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterab
 
         for (int i = 0; i < this.size; i++) {
             T currentElement = (T) this.elements[i];
+            int comparison = newElement.compareTo(currentElement);
 
             // If newElement has higher dominance, it should be inserted before currentElement
-            if (newElement.compareTo(currentElement) > 0) {
+            if (comparison > 0) {
                 return i;
             }
 
             // If dominance is equal, group by class
-            if (newElement.compareTo(currentElement) == 0) {
+            if (comparison == 0) {
                 if (newElement.getClass() == currentElement.getClass()) {
                     return i; // Insert at the beginning of the group
                 }
@@ -172,7 +175,31 @@ public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterab
         return insertIndex; // Insert at the end if it has the lowest dominance
     }
 
-    // --- Inner Iterator Class ---
+    /**
+     * Shifts elements to the right starting from the specified index.
+     * Used when adding an element to the middle of the queue.
+     *
+     * @param index the position from which to start shifting
+     */
+    private void shiftRight(int index) {
+        for (int i = this.size; i > index; i--) {
+            this.elements[i] = this.elements[i - 1];
+        }
+    }
+
+    /**
+     * Shifts all elements in the internal array one position to the left,
+     * starting from the beginning of the queue.
+     * This operation is used to maintain the queue structure after an element is removed,
+     * ensuring the head of the queue is always at index 0.
+     * The last element's reference is cleared to prevent memory leaks.
+     */
+    private void shiftLeft() {
+        for (int i = 0; i < this.size - 1; i++) {
+            this.elements[i] = this.elements[i + 1];
+        }
+        this.elements[this.size - 1] = null; // Clear the last reference
+    }
 
     /**
      * An iterator for the SpeciesQueue.
@@ -180,11 +207,22 @@ public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterab
     private class QueueIterator implements Iterator<T> {
         private int currentIndex = 0;
 
+        /**
+         * Checks if there are more elements in the queue.
+         *
+         * @return true if there are more elements, false otherwise
+         */
         @Override
         public boolean hasNext() {
             return currentIndex < size;
         }
 
+        /**
+         * Returns the next element in the iteration.
+         *
+         * @return the next element
+         * @throws NoSuchElementException if no more elements exist
+         */
         @Override
         @SuppressWarnings("unchecked")
         public T next() {

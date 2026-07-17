@@ -1,14 +1,18 @@
+/**
+ * Represents a custom unchecked exception for the SpeciesQueue.
+ * This is the base exception class for all SpeciesQueue-related errors.
+ */
 public class SpeciesQueueException extends RuntimeException {
 
     /**
-     * Default constructor for SpeciesQueueException.
+     * Constructs a new SpeciesQueueException with no detail message.
      */
     public SpeciesQueueException() {
         super();
     }
 
     /**
-     * Constructor that accepts a custom error message.
+     * Constructs a new SpeciesQueueException with the specified detail message.
      *
      * @param message the detail message explaining the exception
      */
@@ -17,7 +21,7 @@ public class SpeciesQueueException extends RuntimeException {
     }
 
     /**
-     * Constructor that accepts a custom error message and the cause of the exception.
+     * Constructs a new SpeciesQueueException with the specified detail message and cause.
      *
      * @param message the detail message explaining the exception
      * @param cause   the underlying cause of the exception
