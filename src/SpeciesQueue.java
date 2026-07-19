@@ -1,13 +1,12 @@
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Iterator;
-import java.util.NoSuchElementException;
 
 /**
  * A generic queue that manages elements based on their dominance level.
  * Elements with the same dominance are grouped together.
  *
- * @param <T> The type of elements in this queue, must be Comparable and Cloneable.
+ * @param <T> The type of elements in this queue must be Comparable and Cloneable.
  */
 public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterable<T>, Cloneable {
 
@@ -218,17 +217,13 @@ public class SpeciesQueue<T extends Comparable<T> & Cloneable> implements Iterab
         }
 
         /**
-         * Returns the next element in the iteration.
+         * Advances the iterator and returns the next element in the queue.
          *
-         * @return the next element
-         * @throws NoSuchElementException if no more elements exist
+         * @return the next element in the iteration
          */
         @Override
         @SuppressWarnings("unchecked")
         public T next() {
-            if (!hasNext()) {
-                throw new NoSuchElementException();
-            }
             return (T) elements[currentIndex++];
         }
     }

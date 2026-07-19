@@ -1,6 +1,6 @@
 /**
  * Represents the ark that manages the entry of animals.
- * The ark utilizes a SpeciesQueue to organize animals based on their dominance.
+ * The ark employs a SpeciesQueue to organize animals based on their dominance.
  */
 public class Ark {
     private SpeciesQueue<Animal> queue;
@@ -25,11 +25,15 @@ public class Ark {
      * Enters the first animal in the queue into the ark and prints a confirmation message.
      * The animal is removed from the queue in the process.
      */
+    /**
+     * Enters the first animal in the queue into the ark and prints a confirmation message.
+     * The animal is removed from the queue in the process.
+     *
+     * @throws EmptyQueueException if the queue is empty, as defined by the underlying remove operation
+     */
     public void enterToArk() {
-        if (!this.queue.isEmpty()) {
-            Animal animal = this.queue.remove();
-            System.out.println("A " + animal.toString() + " entered the ark");
-        }
+        Animal animal = this.queue.remove();
+        System.out.println("A " + animal.toString() + " entered the ark");
     }
 
     /**
